@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id), S="lm_saved",H="lm_history";let suggestion="";
 function read(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch{return []}}function write(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function chinese(t){return /[\\u3400-\\u9fff]/.test(t)}
+function chinese(t){return /[\u3400-\u9fff]/.test(t)}
 function meta(){$("chars").textContent=`${$("source").value.length} / 8000`;$("direction").textContent=$("source").value.trim()?(chinese($("source").value)?"检测方向：中文 → 英文":"检测方向：英文 → 中文"):"自动识别语言方向"}
 $("source").addEventListener("input",meta);
 $("sample").onclick=()=>{$("source").value="Our intelligence bootstrapped itself out of a soup of self-replicating molecules over four billion years through a process that had no intention, no goal and no central planner. Just selection pressure and time.";meta();prepare()};
